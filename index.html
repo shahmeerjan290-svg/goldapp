@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<title>Signal App</title>
+<style>
+  body{margin:0;padding:16px;background:#0b1220;color:#e8eefc;font-family:system-ui,sans-serif}
+  h1{font-size:22px;margin:0 0 12px;text-align:center}
+  nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  button{padding:14px;border-radius:10px;border:1px solid #2a3a5c;background:#131d33;color:#e8eefc;font-size:16px}
+  button.on{background:#2563eb;border-color:#2563eb;font-weight:700}
+  #box{min-height:450px}
+  p{font-size:13px;color:#9fb0d0;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Signal App</h1>
+<nav></nav>
+<div id="box"></div>
+<p>Upar timeframe chunein (15m, 1h waghera). Buy / Sell / Neutral TradingView ke indicators ka khulasa hai, guarantee nahi. Rate Exness se thora mukhtalif ho sakta hai. Market weekend par band hoti hai.</p>
+<script>
+const pairs = {"GOLD (XAUUSD)":"OANDA:XAUUSD","EURUSD":"FX:EURUSD","GBPUSD":"FX:GBPUSD","USDJPY":"FX:USDJPY"};
+const nav = document.querySelector("nav"), box = document.getElementById("box");
+function show(name, btn){
+  nav.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+  box.innerHTML = '<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+  const s = document.createElement("script");
+  s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+  s.async = true;
+  s.textContent = JSON.stringify({symbol:pairs[name], interval:"15m", showIntervalTabs:true,
+    width:"100%", height:450, colorTheme:"dark", isTransparent:true, locale:"en"});
+  box.firstChild.appendChild(s);
+}
+Object.keys(pairs).forEach(name => {
+  const b = document.createElement("button");
+  b.textContent = name;
+  b.onclick = () => show(name, b);
+  nav.appendChild(b);
+});
+show("GOLD (XAUUSD)", nav.firstChild);
+</script>
+</body>
+</html>
